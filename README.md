@@ -4,7 +4,9 @@ A rotating circular ring built with **SDL3**.
 Each segment of the ring smoothly changes colour, creating a rainbow effect.
 
 ---
+![screen_record](assets/ring_demo.gif)
 
+---
 ## Features
 
 - Continuous rotation of a ring made of 20 connected dots  
