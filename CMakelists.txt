@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.31)
+project(ring C)
+
+set(CMAKE_C_STANDARD 99)
+
+find_package(PkgConfig)
+if(PKG_CONFIG_FOUND)
+    pkg_check_modules(SDL3 sdl3)
+endif()
+
+if(NOT SDL3_FOUND)
+    # Fallback for MSYS2 UCRT64 default location
+    set(SDL3_INCLUDE_DIRS "C:/msys64/ucrt64/include")
+    set(SDL3_LIBRARIES "C:/msys64/ucrt64/lib/libSDL3.dll.a")
+endif()
+
+add_executable(ring ring.c)
+
+if(SDL3_INCLUDE_DIRS)
+    target_include_directories(ring PRIVATE ${SDL3_INCLUDE_DIRS})
+endif()
+
+target_link_libraries(ring
+    ${SDL3_LIBRARIES}
+    m
+)
+
+# If using SDL3main (for Windows), add it:
+# target_link_libraries(ring ${SDL3_LIBRARIES} SDL3main m)
